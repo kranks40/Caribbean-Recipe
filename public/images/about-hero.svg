@@ -1,0 +1,13 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="About Caribbean Spice & Spirit - placeholder hero image">
+  <defs>
+    <linearGradient id="aboutHeroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D3D3D"/>
+      <stop offset="100%" stop-color="#1D9E75"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#aboutHeroBg)"/>
+  <text x="800" y="400" font-family="Georgia, serif" font-size="64" font-weight="500" fill="white" text-anchor="middle">About Us</text>
+  <text x="800" y="480" font-family="DM Sans, sans-serif" font-size="28" fill="rgba(255,255,255,0.9)" text-anchor="middle">Preserving Caribbean Food Culture</text>
+  <circle cx="800" cy="600" r="80" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
+  <text x="800" y="612" font-family="DM Sans, sans-serif" font-size="32" fill="rgba(255,255,255,0.7)" text-anchor="middle">📸</text>
+</svg>

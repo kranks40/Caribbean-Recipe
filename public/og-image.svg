@@ -1,0 +1,14 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Caribbean Spice & Spirit - Open Graph image">
+  <defs>
+    <linearGradient id="ogBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D9E75"/>
+      <stop offset="50%" stop-color="#D85A30"/>
+      <stop offset="100%" stop-color="#BA7517"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <text x="600" y="260" font-family="Georgia, serif" font-size="56" font-weight="500" fill="white" text-anchor="middle">Caribbean Spice & Spirit</text>
+  <text x="600" y="330" font-family="DM Sans, sans-serif" font-size="24" fill="rgba(255,255,255,0.9)" text-anchor="middle">Authentic Caribbean Recipes & Stories</text>
+  <circle cx="600" cy="440" r="50" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+  <text x="600" y="450" font-family="DM Sans, sans-serif" font-size="28" fill="rgba(255,255,255,0.8)" text-anchor="middle">🌶️</text>
+</svg>
