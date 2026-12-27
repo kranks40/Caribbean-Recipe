@@ -1,0 +1,19 @@
+{
+  "app_store": {
+    "name": "Caribbean Spice & Spirit",
+    "subtitle": "Authentic Island Recipes",
+    "promotional_text": "Cook authentic Caribbean food without the ad clutter. Mobile-friendly, story-driven recipes.",
+    "keywords": "caribbean,recipes,cooking,island,food,jerk,chicken,roti,callaloo,blog,techniques,jamaican,trinidadian",
+    "description": "Stop scrolling through endless ads and lifestyle articles just to find a recipe. Caribbean Spice & Spirit is the high-performance, mobile-first hub for authentic Caribbean cooking.\n\nFrom traditional Jamaican Jerk Chicken to Trinidadian Roti and Doubles, our recipes are tested in real island kitchens and accompanied by the deep cultural stories that make them special.\n\nFEATURES:\n- Distraction-Free UI: Focus on the cooking, not the ads.\n- Ingredient Scaling: Adjust servings with a single tap.\n- Focus Mode: Step-by-step instructions that keep your screen awake.\n- Cultural Storytelling: Learn the history and techniques behind every dish.\n- Print-Ready: Clean versions for your physical kitchen binder.\n\nWhether you're an island native or just discovering these vibrant flavors, Caribbean Spice & Spirit is your definitive guide to the kitchen of the Caribbean."
+  },
+  "google_play": {
+    "title": "Caribbean Spice & Spirit",
+    "short_description": "Authentic Caribbean recipes and stories without the mobile ad clutter.",
+    "full_description": "Stop scrolling through endless ads and lifestyle articles just to find a recipe. Caribbean Spice & Spirit is the high-performance, mobile-first hub for authentic Caribbean cooking.\n\nFrom traditional Jamaican Jerk Chicken to Trinidadian Roti and Doubles, our recipes are tested in real island kitchens and accompanied by the deep cultural stories that make them special.\n\nFEATURES:\n- Distraction-Free UI: Focus on the cooking, not the ads.\n- Ingredient Scaling: Adjust servings with a single tap.\n- Focus Mode: Step-by-step instructions that keep your screen awake.\n- Cultural Storytelling: Learn the history and techniques behind every dish.\n- Print-Ready: Clean versions for your physical kitchen binder.\n\nWhether you're an island native or just discovering these vibrant flavors, Caribbean Spice & Spirit is your definitive guide to the kitchen of the Caribbean."
+  },
+  "avoid": [
+    "BBC Good Food",
+    "Caribbean Pot",
+    "HelloFresh"
+  ]
+}
