@@ -1,8 +1,6 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
-import { getRecipe, getAllRecipes, Recipe } from '@/lib/recipes'
-import { format } from 'date-fns'
+import { getRecipe, getAllRecipes } from '@/lib/recipes'
 import RecipeClient from './RecipeClient'
 
 interface Props {
@@ -100,17 +98,6 @@ export default async function RecipePage({ params }: Props) {
           <div className="absolute inset-0 hero-overlay" />
         </div>
         <div className="relative z-10 container py-16 recipe-detail-heading">
-          <nav className="mb-6 no-print" aria-label="Breadcrumb">
-            <ol className="flex items-center gap-2 text-sm text-white/80">
-              <li><Link href="/" className="hover:text-white">Home</Link></li>
-              <li className="text-white/50" aria-hidden="true">/</li>
-              <li><Link href="/recipes" className="hover:text-white">Recipes</Link></li>
-              <li className="text-white/50" aria-hidden="true">/</li>
-              <li><Link href={`/recipes?cuisine=${recipe.cuisine.toLowerCase()}`} className="hover:text-white">{recipe.cuisine}</Link></li>
-              <li className="text-white/50" aria-hidden="true">/</li>
-              <li aria-current="page" className="text-white font-medium">{recipe.title}</li>
-            </ol>
-          </nav>
           <div className="max-w-3xl">
             <span className={`inline-block px-3 py-1 text-sm font-medium text-white rounded-full tag-${recipe.cuisine.toLowerCase().includes('trinidadian') ? 'coral' : recipe.cuisine.toLowerCase().includes('jamaican') ? 'teal' : 'amber'} mb-4`}>
               {recipe.cuisine}

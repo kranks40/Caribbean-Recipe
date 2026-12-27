@@ -36,21 +36,17 @@ export default function RecipesPage() {
   return (
     <main id="main-content" className="min-h-screen">
       {/* Hero */}
-      <header className="relative py-20 md:py-32 bg-gray-900" aria-labelledby="recipes-hero-title">
-        <div className="absolute inset-0">
-          <img
-            src="/images/recipes/recipes-hero.svg"
-            alt=""
-            className="w-full h-full object-cover opacity-30"
-          />
-        </div>
-        <div className="relative container">
-          <h1 id="recipes-hero-title" className="font-display text-4xl md:text-5xl lg:text-6xl font-medium text-white mb-4">
+      <header className="recipes-index-hero" aria-labelledby="recipes-hero-title">
+        <div className="container recipes-index-hero-copy">
+          <h1 id="recipes-hero-title" className="font-display text-4xl md:text-5xl lg:text-6xl font-medium mb-4">
             All Recipes
           </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-2xl">
+          <p className="text-lg md:text-xl">
             Discover authentic Caribbean recipes from across the islands. Filter by cuisine, meal type, or dietary needs.
           </p>
+        </div>
+        <div className="recipes-index-hero-media" aria-hidden="true">
+          <img src="/images/recipes/all-recipes-hero.webp" alt="" fetchPriority="high" />
         </div>
       </header>
 

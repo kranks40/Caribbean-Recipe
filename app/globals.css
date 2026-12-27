@@ -474,3 +474,18 @@
  .recipe-detail-content li { break-inside: avoid; }
  .recipe-detail-content input[type="checkbox"] { display: none !important; }
 }
+
+/* All Recipes hero */
+.recipes-index-hero { position: relative; overflow: hidden; background: #173b32; color: #fffdf7; }
+.recipes-index-hero-copy { position: relative; z-index: 1; padding-top: clamp(2.75rem, 6vw, 5.5rem); padding-bottom: clamp(2.75rem, 6vw, 5.5rem); }
+.recipes-index-hero-copy h1 { color: #fffdf7; }
+.recipes-index-hero-copy p { color: #e4ebdf; max-width: 32rem; }
+.recipes-index-hero-media { position: absolute; inset: 0 0 0 auto; width: 62%; }
+.recipes-index-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.recipes-index-hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #173b32 0%, rgba(23,59,50,.35) 15%, transparent 35%); }
+@media (max-width: 767px) {
+ .recipes-index-hero { display: flex; flex-direction: column; }
+ .recipes-index-hero-copy { padding-top: 2.5rem; padding-bottom: 1.75rem; }
+ .recipes-index-hero-media { position: relative; width: 100%; height: clamp(150px, 42vw, 260px); }
+ .recipes-index-hero-media::after { background: linear-gradient(180deg, rgba(23,59,50,.18), transparent 30%); }
+}
