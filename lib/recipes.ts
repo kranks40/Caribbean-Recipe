@@ -326,6 +326,60 @@ export const recipes: Recipe[] = [
     publishedDate: '2023-11-01',
     updatedDate: '2024-10-15',
   },
+  {
+    slug: 'sorrel-drink',
+    title: 'Traditional Caribbean Christmas Sorrel Drink',
+    description: 'The deep crimson, spiced, and refreshing centerpiece of a Caribbean Christmas. Infused with ginger, cloves, and cinnamon.',
+    image: '/images/recipes/jerk-chicken.svg',
+    time: '45 min',
+    servings: '12',
+    difficulty: 'Easy',
+    cuisine: 'Pan-Caribbean',
+    tags: ['Holiday', 'Drink', 'Christmas', 'Refreshing'],
+    ingredients: [
+      {
+        title: 'Ingredients',
+        items: [
+          { amount: '2', unit: 'cups', name: 'dried sorrel petals (hibiscus)' },
+          { amount: '2', unit: 'inches', name: 'fresh ginger', notes: 'peeled and sliced' },
+          { amount: '4', unit: '', name: 'whole cloves' },
+          { amount: '1', unit: '', name: 'cinnamon stick' },
+          { amount: '1', unit: 'strip', name: 'dried orange peel' },
+          { amount: '8', unit: 'cups', name: 'boiling water' },
+          { amount: '1.5', unit: 'cups', name: 'brown sugar', notes: 'adjust to taste' },
+          { amount: '1', unit: 'tbsp', name: 'rum', notes: 'optional' },
+        ],
+      },
+    ],
+    steps: [
+      {
+        number: 1,
+        title: 'Steep',
+        description: 'Place sorrel, ginger, cloves, cinnamon, and orange peel in a large heat-proof container. Pour boiling water over ingredients.',
+        time: '5 min',
+      },
+      {
+        number: 2,
+        title: 'Rest',
+        description: 'Cover and let steep for at least 4 hours, ideally overnight, to develop deep color and flavor.',
+        time: 'Overnight',
+      },
+      {
+        number: 3,
+        title: 'Strain and Sweeten',
+        description: 'Strain the mixture through a fine-mesh sieve. Stir in sugar until dissolved. Add rum if desired.',
+        time: '10 min',
+      },
+      {
+        number: 4,
+        title: 'Serve',
+        description: 'Chilled over ice with a slice of lime or orange.',
+        time: '5 min',
+      },
+    ],
+    author: 'Caribbean Spice & Spirit',
+    publishedDate: '2024-12-01',
+  },
 ]
 
 export function getRecipe(slug: string): Recipe | undefined {
