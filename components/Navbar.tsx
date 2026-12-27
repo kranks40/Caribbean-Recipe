@@ -17,7 +17,7 @@ export default function Navbar() {
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors">
+    <header className="site-navbar sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors">
       <div className="container flex items-center justify-between h-20">
         {/* Brand Logo & Name (Concept 5: Editorial Monogram CS&S) */}
         <Link href="/" className="flex items-center gap-3.5 group focus-visible">

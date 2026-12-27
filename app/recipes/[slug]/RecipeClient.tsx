@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { Recipe } from '@/lib/recipes'
 import { format } from 'date-fns'
+import FoodStories from '@/components/FoodStories'
 
 interface RecipeClientProps {
   recipe: Recipe
@@ -118,10 +119,10 @@ export default function RecipeClient({ recipe, relatedRecipes }: RecipeClientPro
   const factor = servings / baseServings
 
   return (
-    <main id="main-content" className="container py-12">
-      <div className="grid lg:grid-cols-4 gap-8">
+    <main id="main-content" className="container py-12 recipe-detail-content">
+      <div className="grid lg:grid-cols-4 gap-8 recipe-detail-layout">
         {/* Recipe Body */}
-        <div className="lg:col-span-3 space-y-8">
+        <div className="lg:col-span-3 space-y-8 recipe-detail-body">
           {/* Meta & Actions */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-gray-200 dark:border-gray-700 no-print">
             <div className="flex flex-wrap gap-2">
@@ -167,6 +168,8 @@ export default function RecipeClient({ recipe, relatedRecipes }: RecipeClientPro
             </span>
           </div>
 
+          <p className="recipe-print-summary">{recipe.time} ? {servings} servings</p>
+
           {/* Ingredients */}
           <IngredientList recipe={recipe} servings={servings} />
 
@@ -204,7 +207,7 @@ export default function RecipeClient({ recipe, relatedRecipes }: RecipeClientPro
         </div>
 
         {/* Sidebar */}
-        <aside className="lg:col-span-1 space-y-6">
+        <aside className="lg:col-span-1 space-y-6 recipe-detail-sidebar">
           {/* Nutrition */}
           {recipe.nutrition && (
             <div className="card p-6 sticky top-24">
@@ -258,28 +261,7 @@ export default function RecipeClient({ recipe, relatedRecipes }: RecipeClientPro
         </aside>
       </div>
 
-      {/* Print-only version */}
-      <div className="print-only container py-8">
-        <h1 className="font-display text-4xl text-center mb-2">{recipe.title}</h1>
-        <p className="text-center text-gray-600 mb-8">{recipe.description}</p>
-        <div className="grid grid-cols-3 gap-4 mb-8 text-center">
-          <div><p className="font-medium">{recipe.time}</p><p className="text-sm text-gray-600">Time</p></div>
-          <div><p className="font-medium">{recipe.servings} servings</p><p className="text-sm text-gray-600">Yield</p></div>
-          <div><p className="font-medium capitalize">{recipe.difficulty}</p><p className="text-sm text-gray-600">Difficulty</p></div>
-        </div>
-        <IngredientList recipe={recipe} servings={servings} />
-        <Steps steps={recipe.steps} />
-        {recipe.notes && recipe.notes.length > 0 && (
-          <div className="mt-8">
-            <h2 className="font-display text-2xl mb-4">Notes</h2>
-            <ul className="space-y-2">
-              {recipe.notes.map((note, i) => (
-                <li key={i} className="flex gap-2">• {note}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
+      <FoodStories slug={recipe.slug} cuisine={recipe.cuisine} tags={recipe.tags} />
     </main>
   )
 }

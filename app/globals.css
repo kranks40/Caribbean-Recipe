@@ -443,3 +443,34 @@
 }
 
 .showcase-links { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+
+/* Recipe journal and print layout */
+.recipe-food-stories { margin-top: 3rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #d6dfce; border-radius: 1rem; background: #edf0e5; color: #173b32; }
+.food-stories-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.food-stories-eyebrow, .food-story-meta { color: #38634d; font: 700 .76rem/1.4 'DM Sans', system-ui, sans-serif; text-transform: uppercase; letter-spacing: .09em; }
+.food-stories-heading h2 { color: #173b32; font: 700 clamp(1.8rem, 3vw, 2.8rem)/1.15 'Oswald', Impact, sans-serif; margin: .25rem 0 0; }
+.food-stories-heading a { color: #173b32; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.food-stories-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.food-story-card { display: flex; align-items: center; gap: 1rem; padding: .75rem; border-radius: .75rem; background: #fffdf7; border: 1px solid #d6dfce; color: #173b32; }
+.food-story-card img { width: 30%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; }
+.food-story-card h3 { color: #173b32; font: 700 clamp(1rem, 1.6vw, 1.35rem)/1.25 'DM Sans', system-ui, sans-serif; margin: .35rem 0; }
+.food-story-card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.recipe-food-stories a:focus-visible { outline: 3px solid #a65230; outline-offset: 3px; }
+.recipe-print-summary { display: none; }
+@media (max-width: 700px) {
+ .food-stories-grid { grid-template-columns: 1fr; }
+ .food-stories-heading { align-items: start; flex-direction: column; }
+}
+@media print {
+ .site-navbar, .recipe-detail-sidebar, .no-print, .recipe-hero-media { display: none !important; }
+ .recipe-detail-hero { min-height: 0 !important; display: block !important; background: white !important; }
+ .recipe-detail-hero, .recipe-detail-hero * { color: #111 !important; }
+ .recipe-detail-heading { padding: .5rem 0 !important; }
+ .recipe-detail-layout { display: block !important; }
+ .recipe-detail-body { width: 100% !important; }
+ .recipe-print-summary { display: block !important; margin: .5rem 0; }
+ .recipe-detail-content { padding-top: 0 !important; padding-bottom: 0 !important; }
+ .recipe-detail-content .card { background: white !important; border: 0 !important; padding: .5rem 0 !important; }
+ .recipe-detail-content li { break-inside: avoid; }
+ .recipe-detail-content input[type="checkbox"] { display: none !important; }
+}

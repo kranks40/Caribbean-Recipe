@@ -90,8 +90,8 @@ export default async function RecipePage({ params }: Props) {
       />
 
       {/* Hero */}
-      <header className="relative min-h-[50vh] flex items-end bg-[#173b32]" aria-labelledby="recipe-title">
-        <div className="absolute inset-0 z-0">
+      <header className="relative min-h-[50vh] flex items-end bg-[#173b32] recipe-detail-hero" aria-labelledby="recipe-title">
+        <div className="absolute inset-0 z-0 recipe-hero-media">
           {(recipe.heroImage || recipe.image) && <img
             src={recipe.heroImage || recipe.image}
             alt={`${recipe.title} - finished dish`}
@@ -99,7 +99,7 @@ export default async function RecipePage({ params }: Props) {
           />}
           <div className="absolute inset-0 hero-overlay" />
         </div>
-        <div className="relative z-10 container py-16">
+        <div className="relative z-10 container py-16 recipe-detail-heading">
           <nav className="mb-6 no-print" aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 text-sm text-white/80">
               <li><Link href="/" className="hover:text-white">Home</Link></li>
@@ -139,9 +139,9 @@ export default async function RecipePage({ params }: Props) {
         </div>
       </header>
 
-      {recipe.slug === "sorrel-drink" && <p className="container py-3 text-sm">Photo by <a href="https://commons.wikimedia.org/wiki/File:Homemade_sorrel_drink.jpg">Stu Spivack</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Resized for this site.</p>}
+      {recipe.slug === "sorrel-drink" && <p className="container py-3 text-sm no-print">Photo by <a href="https://commons.wikimedia.org/wiki/File:Homemade_sorrel_drink.jpg">Stu Spivack</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Resized for this site.</p>}
 
-      {recipe.sourceUrl && <p className="container py-3 text-sm">Culinary background: <a className="underline" href={recipe.sourceUrl} target="_blank" rel="noopener noreferrer">Explore the regional food guide</a></p>}
+      {recipe.sourceUrl && <p className="container py-3 text-sm no-print">Culinary background: <a className="underline" href={recipe.sourceUrl} target="_blank" rel="noopener noreferrer">Explore the regional food guide</a></p>}
 
       {/* Main Content */}
       <RecipeClient recipe={recipe} relatedRecipes={relatedRecipes} />
