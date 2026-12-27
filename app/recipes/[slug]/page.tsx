@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: recipe.title,
       description: recipe.description,
-      images: recipe.heroImage ? [`${process.env.NEXT_PUBLIC_SITE_URL}${recipe.heroImage}`] : [],
+      images: recipe.heroImage ? [recipe.heroImage] : [],
       type: 'article',
       publishedTime: recipe.publishedDate,
       modifiedTime: recipe.updatedDate,
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: recipe.title,
       description: recipe.description,
-      images: recipe.heroImage ? [`${process.env.NEXT_PUBLIC_SITE_URL}${recipe.heroImage}`] : [],
+      images: recipe.heroImage ? [recipe.heroImage] : [],
     },
   }
 }

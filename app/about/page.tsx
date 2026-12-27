@@ -74,7 +74,7 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2 id="mission-title" className="font-display text-3xl md:text-4xl mb-6">Our Mission</h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-              Caribbean food is one of the world's great cuisines — born of migration, shaped by resistance, refined by generations of home cooks who turned scarcity into abundance. Yet too often it's reduced to "jerk chicken" and "rice and beans" on takeout menus.
+              Caribbean food is one of the world&apos;s great cuisines — born of migration, shaped by resistance, refined by generations of home cooks who turned scarcity into abundance. Yet too often it&apos;s reduced to &quot;jerk chicken&quot; and &quot;rice and beans&quot; on takeout menus.
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
               We exist to change that. To document the real recipes — the ones passed down in kitchen notebooks, taught by demonstration, remembered by heart. To explain <em>why</em> a technique matters, not just <em>how</em>. To honor the Jamaican Maroons who invented jerk, the Indian indentured laborers who brought roti to Trinidad, the Haitian revolutionaries who fed an army on lalo and rice.
@@ -124,13 +124,13 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto text-center">
             <h2 id="story-title" className="font-display text-3xl md:text-4xl mb-6">How It Started</h2>
             <p className="text-teal-100 mb-6 leading-relaxed">
-              In 2022, Maria was teaching a cooking class in Miami. A student asked for her jerk chicken recipe. She wrote it down — and realized she'd never measured the allspice. "Three fingers' worth," her grandmother had said. "Until the ancestors nod."
+              In 2022, Maria was teaching a cooking class in Miami. A student asked for her jerk chicken recipe. She wrote it down — and realized she&apos;d never measured the allspice. &quot;Three fingers&apos; worth,&quot; her grandmother had said. &quot;Until the ancestors nod.&quot;
             </p>
             <p className="text-teal-100 mb-6 leading-relaxed">
               That moment — the gap between oral tradition and written recipe — became Caribbean Spice & Spirit. We started with five recipes on a Notion page. Now we have hundreds, each tested, documented, and shared with the respect they deserve.
             </p>
             <p className="text-teal-100 mb-8 leading-relaxed">
-              We're still learning. Every recipe we publish teaches us something new about the cuisine we love. Thank you for cooking with us.
+              We&apos;re still learning. Every recipe we publish teaches us something new about the cuisine we love. Thank you for cooking with us.
             </p>
             <Link href="/recipes" className="btn btn-primary inline-block">
               Explore Recipes

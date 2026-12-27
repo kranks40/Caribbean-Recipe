@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import Navbar from '@/components/Navbar' // <--- This line is missing on your GitHub
 
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://caribbeanspiceandspirit.com"),
+}
+
 export default function RootLayout({
   children,
 }: {

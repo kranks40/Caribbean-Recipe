@@ -18,7 +18,7 @@ export default function ContactPage() {
             Get In Touch
           </h1>
           <p className="text-lg md:text-xl text-white/80 max-w-2xl">
-            Recipe questions? Partnership ideas? Found a typo? Want to share your grandmother\'s callaloo technique? We read every message.
+            Recipe questions? Partnership ideas? Found a typo? Want to share your grandmother\&apos;s callaloo technique? We read every message.
           </p>
         </div>
       </header>

@@ -29,7 +29,7 @@ export default function TermsPage() {
 
         <h2>Recipe Accuracy</h2>
         <p>
-          While we strive for accuracy, recipes are provided "as is" and without warranty. We are not responsible for any adverse reactions or culinary failures resulting from following our recipes. Always use caution when handling spicy ingredients or using kitchen equipment.
+          While we strive for accuracy, recipes are provided &quot;as is&quot; and without warranty. We are not responsible for any adverse reactions or culinary failures resulting from following our recipes. Always use caution when handling spicy ingredients or using kitchen equipment.
         </p>
 
         <h2>User Content</h2>
