@@ -2,6 +2,7 @@ import type { Recipe } from './recipes'
 
 // Home-kitchen adaptations. Regional links provide culinary background.
 const sources: Record<string, string> = {
+  "Grenadian": "https://grenadanationaltrust.org/wp-content/uploads/2023/06/ICH-Resource-Guide_Reader-Spreads.pdf",
   "Jamaican": "https://www.visitjamaica.com/discover-jamaica/cuisine/jamaican-food/",
   "Trinidadian": "https://visittrinidad.tt/blog/10-places-to-eat-for-a-unique-local-experience/",
   "Barbadian": "https://www.visitbarbados.org/top-ten-things-to-taste-in-barbados",
@@ -13,6 +14,63 @@ const sources: Record<string, string> = {
 }
 const illustrated = new Set(["jerk-chicken","callaloo","rum-cake","roti","rice-and-peas","doubles","ackee-saltfish","brown-stew-oxtail","curry-goat","mofongo","soup-joumou","macaroni-pie"])
 const entries: string[][] = [
+  ...[
+  [
+    "grenadian-oil-down",
+    "Grenadian Oil Down",
+    "Grenadian",
+    "1 hr 30 min",
+    "6",
+    "Dinner,Stew",
+    "Breadfruit, vegetables and seasoned chicken simmered in coconut milk.",
+    "1|each|small breadfruit, peeled and cubed;2|each|green bananas, peeled;1|lb|boneless chicken thighs;1|each|carrot, sliced;2|cups|spinach;2|cups|coconut milk;1|each|onion, chopped;3|cloves|garlic;0.5|tsp|turmeric;2|sprigs|thyme;1|cup|flour;0.5|cup|water for dumplings",
+    "Season the chicken with salt, garlic and thyme. Mix flour with enough water to form a firm dough and roll into small dumplings.|Layer breadfruit, chicken, bananas, carrot and onion in a heavy pot. Add coconut milk and turmeric, then top with spinach and dumplings.|Cover and simmer gently until breadfruit is tender, dumplings are cooked and chicken reaches 165 F. Add a little water if the pot dries before the vegetables soften."
+  ],
+  [
+    "grenadian-callaloo-soup",
+    "Grenadian Callaloo Soup",
+    "Grenadian",
+    "45 min",
+    "4",
+    "Lunch,Soup,Vegetarian",
+    "A smooth coconut and leafy-green soup with okra and a little nutmeg.",
+    "4|cups|spinach;1|cup|sliced okra;1|each|potato, diced;1|each|onion;2|cloves|garlic;1|cup|coconut milk;3|cups|vegetable stock;0.125|tsp|ground nutmeg;1|tbsp|oil",
+    "Soften chopped onion and garlic in oil. Add potato, okra and stock and simmer until the potato is tender.|Add spinach and simmer until wilted. Blend carefully, stir in coconut milk and nutmeg, and warm gently. Season to taste."
+  ],
+  [
+    "grenadian-cocoa-tea",
+    "Grenadian Cocoa Tea",
+    "Grenadian",
+    "15 min",
+    "2",
+    "Drink,Breakfast,Vegetarian",
+    "Warm cocoa steeped with cinnamon and nutmeg.",
+    "1.5|cups|milk;0.5|cup|water;2|tbsp|unsweetened cocoa powder;1|each|cinnamon stick;0.125|tsp|ground nutmeg;2|tsp|sugar",
+    "Simmer water with cinnamon and nutmeg for 5 minutes. Whisk cocoa with a little warm liquid to make a smooth paste.|Add milk and cocoa paste. Simmer gently for 3 minutes, sweeten to taste and strain into cups."
+  ],
+  [
+    "grenadian-bakes-saltfish",
+    "Grenadian Coconut Bake and Saltfish",
+    "Grenadian",
+    "1 hr",
+    "4",
+    "Breakfast,Lunch,Fish",
+    "Coconut-enriched bread served with a savory saltfish and pepper saut\u00e9.",
+    "1.5|cups|flour;1|tsp|baking powder;0.5|cup|coconut milk;0.5|tsp|salt;0.5|lb|salt cod;1|each|onion;1|each|bell pepper;2|tbsp|oil",
+    "Soak cod overnight in the refrigerator, changing the water. Simmer in fresh water until flaky, drain and remove bones.|Mix flour, baking powder, salt and coconut milk into a soft dough, adding water as needed. Shape into a round and bake at 375 F for 25 to 35 minutes until cooked through.|Saut\u00e9 sliced onion and pepper in oil. Fold in flaked cod and heat through. Serve with wedges of warm bake."
+  ],
+  [
+    "grenadian-sweet-potato-pudding",
+    "Grenadian Sweet Potato Pudding",
+    "Grenadian",
+    "1 hr 30 min",
+    "8",
+    "Dessert,Vegetarian",
+    "A warmly spiced baked sweet potato pudding enriched with coconut milk.",
+    "2|lb|sweet potatoes, peeled and grated;1|cup|coconut milk;0.5|cup|brown sugar;0.5|cup|flour;1|tsp|grated ginger;0.25|tsp|nutmeg;0.5|tsp|cinnamon;2|tbsp|butter",
+    "Heat oven to 350 F and grease a baking dish. Mix grated sweet potato with coconut milk, sugar, flour and spices.|Spread in the dish and dot with butter. Bake for 60 to 75 minutes until set and the center is tender. Cool before slicing."
+  ]
+],
   [
     "ackee-saltfish",
     "Ackee and Saltfish",
@@ -444,7 +502,7 @@ const entries: string[][] = [
   ],
   [
     "codfish-sancoche",
-    "Dominican Codfish Sancoche",
+    "Dominica Codfish Sancoche",
     "Dominican",
     "50 min",
     "4",
@@ -455,7 +513,7 @@ const entries: string[][] = [
   ],
   [
     "goat-water",
-    "Dominican Goat Water",
+    "Dominica Goat Water",
     "Dominican",
     "2 hrs 30 min",
     "6",
@@ -466,7 +524,7 @@ const entries: string[][] = [
   ],
   [
     "cassava-flatbread",
-    "Dominican Cassava Flatbread",
+    "Kalinago Cassava Bread",
     "Dominican",
     "40 min",
     "4",
@@ -510,10 +568,12 @@ const entries: string[][] = [
   ]
 ]
 
+const oilDownPhoto = true
+
 export const additionalRecipes: Recipe[] = entries.map(([slug, title, region, time, servings, tags, description, ingredients, method]) => ({
   slug, title, description, time, servings,
   cuisine: region === 'Dominican' ? 'Dominica' : region,
-  image: illustrated.has(slug) ? '/images/recipes/generated/' + slug + '.webp' : '',
+  image: slug === 'grenadian-oil-down' && oilDownPhoto ? '/images/recipes/grenadian-oil-down.webp' : illustrated.has(slug) ? '/images/recipes/generated/' + slug + '.webp' : '',
   difficulty: /2 hrs|3 hrs/.test(time) ? 'Medium' : 'Easy',
   tags: [region === 'Dominican' ? 'Dominica' : region, ...tags.split(',')],
   ingredients: [{ title: 'Ingredients', items: ingredients.split(';').map((entry) => {

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Recipe } from '@/lib/recipes'
 import { format } from 'date-fns'
 import FoodStories from '@/components/FoodStories'
+import RecipeVideo from '@/components/RecipeVideo'
 
 interface RecipeClientProps {
   recipe: Recipe
@@ -175,6 +176,8 @@ export default function RecipeClient({ recipe, relatedRecipes }: RecipeClientPro
 
           {/* Steps */}
           <Steps steps={recipe.steps} />
+
+          <RecipeVideo key={recipe.slug} slug={recipe.slug} image={recipe.image} />
 
           {/* Notes */}
           {recipe.notes && recipe.notes.length > 0 && (

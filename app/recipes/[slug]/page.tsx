@@ -128,6 +128,8 @@ export default async function RecipePage({ params }: Props) {
 
       {recipe.slug === "sorrel-drink" && <p className="container py-3 text-sm no-print">Photo by <a href="https://commons.wikimedia.org/wiki/File:Homemade_sorrel_drink.jpg">Stu Spivack</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Resized for this site.</p>}
 
+      {recipe.slug === "grenadian-oil-down" && <p className="container py-3 text-sm no-print">Photo: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Cooking_oil_down_03.jpg">St. Georges U.S. Embassy, public domain in the U.S.</a> (resized).</p>}
+
       {recipe.sourceUrl && <p className="container py-3 text-sm no-print">Culinary background: <a className="underline" href={recipe.sourceUrl} target="_blank" rel="noopener noreferrer">Explore the regional food guide</a></p>}
 
       {/* Main Content */}

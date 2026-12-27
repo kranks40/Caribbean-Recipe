@@ -489,3 +489,20 @@
  .recipes-index-hero-media { position: relative; width: 100%; height: clamp(150px, 42vw, 260px); }
  .recipes-index-hero-media::after { background: linear-gradient(180deg, rgba(23,59,50,.18), transparent 30%); }
 }
+
+/* Recipe cooking videos */
+.recipe-video { color: #173b32; }
+.recipe-video-eyebrow { color: #38634d; font: 700 .75rem/1.4 'DM Sans', system-ui, sans-serif; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 .3rem; }
+.recipe-video-frame { aspect-ratio: 16 / 9; overflow: hidden; border-radius: .75rem; background: #173b32; }
+.recipe-video-frame iframe, .recipe-video-play { width: 100%; height: 100%; border: 0; }
+.recipe-video-play { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; color: white; background: linear-gradient(135deg, #315a48, #173b32); }
+.recipe-video-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.recipe-video-play-icon, .recipe-video-play-text { position: relative; }
+.recipe-video-play-icon { display: grid; place-items: center; width: 3.8rem; height: 3.8rem; border-radius: 50%; background: #f0c94d; color: #173b32; font-size: 1.4rem; padding-left: .2rem; }
+.recipe-video-play-text { font-weight: 700; text-shadow: 0 1px 4px #173b32; }
+.recipe-video-play:focus-visible { outline: 3px solid #f0c94d; outline-offset: -5px; }
+.recipe-video-name { font-weight: 700; margin: 1rem 0 .15rem; }
+.recipe-video-credit, .recipe-video-note { font-size: .9rem; color: #526359; }
+.recipe-video-credit a, .recipe-video-link { text-decoration: underline; text-underline-offset: 3px; }
+.recipe-video-link { display: inline-block; margin: .5rem 0; font-weight: 700; }
+.recipe-video-note { margin: .5rem 0 0; }

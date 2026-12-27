@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 }
 
 const categories = [
+  { name: 'Grenadian', count: 5, color: 'green' },
   { name: 'Jamaican', count: 24, color: 'teal' },
   { name: 'Trinidadian', count: 18, color: 'coral' },
   { name: 'Barbadian', count: 12, color: 'amber' },
@@ -62,6 +63,7 @@ export default function HomePage() {
                 className="card p-6 text-center group transition-colors"
               >
                 <div className={`text-4xl mb-3 text-${cat.color}-600 dark:text-${cat.color}-400`}>
+                  {cat.name === 'Grenadian' && '\uD83C\uDDEC\uD83C\uDDE9'}
                   {cat.name === 'Jamaican' && '🇯🇲'}
                   {cat.name === 'Trinidadian' && '🇹🇹'}
                   {cat.name === 'Barbadian' && '🇧🇧'}
