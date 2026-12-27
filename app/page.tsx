@@ -123,37 +123,21 @@ export default function HomePage() {
   return (
     <main id="main-content">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-end" aria-labelledby="hero-title">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/hero-caribbean.svg"
-            alt="Assortment of Caribbean dishes: jerk chicken, rice and peas, fried plantains, and callaloo"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 hero-overlay" />
-        </div>
-        <div className="relative z-10 container py-20">
-          <div className="max-w-3xl">
-            <span className="inline-block px-4 py-1.5 mb-6 text-sm font-medium text-white bg-coral-reef rounded-full">
-              Authentic Recipes from the Islands
-            </span>
-            <h1 id="hero-title" className="font-display text-4xl md:text-5xl lg:text-6xl font-medium text-white mb-6 leading-tight">
-              Caribbean Spice & Spirit
-            </h1>
-            <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl leading-relaxed">
-              Real flavors, real stories. From Jamaican jerk to Trinidadian doubles,
-              Haitian griot to Barbadian cou-cou — cooked the way grandma taught us.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/recipes" className="btn btn-primary text-lg px-8 py-3">
-                Explore Recipes
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </Link>
-              <Link href="/about" className="btn btn-secondary text-lg px-8 py-3 bg-transparent border-white text-white hover:bg-white hover:text-black">
-                Our Story
-              </Link>
-            </div>
+      <section className="home-hero" aria-labelledby="hero-title">
+        <div className="home-hero-inner">
+          <div className="home-hero-copy">
+            <p className="home-hero-eyebrow">Caribbean recipes <span aria-hidden="true">&#8226;</span> Island traditions</p>
+            <h1 id="hero-title"><em>Bold</em> Caribbean recipes, no passport required.</h1>
+            <p className="home-hero-description">Fresh dishes, seasonal spins, and a taste of tradition for every table.</p>
+            <Link href="/recipes" className="home-hero-button">Browse latest recipes</Link>
           </div>
+          <Link href="/recipes/sorrel-drink" className="home-hero-feature">
+            <img src="/images/recipes/sorrel-feature.webp" alt="Caribbean sorrel drink served in a glass pitcher and glasses" fetchPriority="high" />
+            <div className="home-hero-feature-caption">
+              <span>Featured recipe</span>
+              <h2>Traditional Caribbean Christmas Sorrel Drink (A Holiday Favourite)</h2>
+            </div>
+          </Link>
         </div>
       </section>
 

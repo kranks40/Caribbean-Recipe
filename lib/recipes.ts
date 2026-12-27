@@ -328,9 +328,10 @@ export const recipes: Recipe[] = [
   },
   {
     slug: 'sorrel-drink',
-    title: 'Traditional Caribbean Christmas Sorrel Drink',
+    title: 'Traditional Caribbean Christmas Sorrel Drink (A Holiday Favourite)',
     description: 'The deep crimson, spiced, and refreshing centerpiece of a Caribbean Christmas. Infused with ginger, cloves, and cinnamon.',
-    image: '/images/recipes/jerk-chicken.svg',
+    image: '/images/recipes/sorrel-feature.webp',
+    heroImage: '/images/recipes/sorrel-feature.webp',
     time: '45 min',
     servings: '12',
     difficulty: 'Easy',
