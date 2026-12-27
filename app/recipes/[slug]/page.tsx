@@ -139,6 +139,8 @@ export default async function RecipePage({ params }: Props) {
         </div>
       </header>
 
+      {recipe.slug === "sorrel-drink" && <p className="container py-3 text-sm">Photo by <a href="https://commons.wikimedia.org/wiki/File:Homemade_sorrel_drink.jpg">Stu Spivack</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Resized for this site.</p>}
+
       {/* Main Content */}
       <RecipeClient recipe={recipe} relatedRecipes={relatedRecipes} />
     </article>

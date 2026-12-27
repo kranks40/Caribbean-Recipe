@@ -11,7 +11,7 @@ const featuredRecipes = [
     slug: 'jerk-chicken',
     title: 'Jerk Chicken',
     description: 'The iconic Jamaican dish — smoky, spicy, and deeply flavorful. Marinated overnight in allspice, scotch bonnet, and thyme, then grilled over pimento wood.',
-    image: '/images/recipes/jerk-chicken.svg',
+    image: '/images/recipes/jerk-chicken-feature.webp',
     time: '2 hrs 30 min',
     servings: '6',
     tags: ['Jamaican', 'Grill', 'Spicy', 'Dinner'],
@@ -126,18 +126,21 @@ export default function HomePage() {
       <section className="home-hero" aria-labelledby="hero-title">
         <div className="home-hero-inner">
           <div className="home-hero-copy">
-            <p className="home-hero-eyebrow">Caribbean recipes <span aria-hidden="true">&#8226;</span> Island traditions</p>
-            <h1 id="hero-title"><em>Bold</em> Caribbean recipes, no passport required.</h1>
-            <p className="home-hero-description">Fresh dishes, seasonal spins, and a taste of tradition for every table.</p>
-            <Link href="/recipes" className="home-hero-button">Browse latest recipes</Link>
+            <p className="home-hero-eyebrow">Caribbean kitchen notes</p>
+            <h1 id="hero-title">Island cooking, shared at the table.</h1>
+            <p className="home-hero-description">Discover the spices, stories and everyday dishes that bring Caribbean kitchens to life.</p>
+            <Link href="/recipes" className="home-hero-button">Find your next dish</Link>
           </div>
-          <Link href="/recipes/sorrel-drink" className="home-hero-feature">
-            <img src="/images/recipes/sorrel-feature.webp" alt="Caribbean sorrel drink served in a glass pitcher and glasses" fetchPriority="high" />
-            <div className="home-hero-feature-caption">
-              <span>Featured recipe</span>
-              <h2>Traditional Caribbean Christmas Sorrel Drink (A Holiday Favourite)</h2>
-            </div>
-          </Link>
+          <div className="home-hero-media">
+            <Link href="/recipes/jerk-chicken" className="home-hero-feature">
+              <img src="/images/recipes/jerk-chicken-feature.webp" alt="Jerk chicken with rice and greens on a plate" fetchPriority="high" />
+              <div className="home-hero-feature-caption">
+                <span>Recipe spotlight</span>
+                <h2>Jamaican Jerk Chicken <span aria-hidden="true">&rarr;</span></h2>
+              </div>
+            </Link>
+            <p className="home-hero-credit">Photo by <a href="https://commons.wikimedia.org/wiki/File:MyPlate_gov_Cultural_Food_(20241025-USDA-FNS-UNK-0039).jpg">USDA Food and Nutrition Service</a></p>
+          </div>
         </div>
       </section>
 
