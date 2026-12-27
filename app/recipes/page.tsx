@@ -7,16 +7,6 @@ export const metadata: Metadata = {
   description: 'Browse our complete collection of authentic Caribbean recipes. Filter by cuisine, category, or dietary preference.',
 }
 
-const cuisines = [
-  { name: 'All', slug: 'all', count: 0 },
-  { name: 'Jamaican', slug: 'jamaican', count: 24 },
-  { name: 'Trinidadian', slug: 'trinidadian', count: 18 },
-  { name: 'Barbadian', slug: 'barbadian', count: 12 },
-  { name: 'Haitian', slug: 'haitian', count: 8 },
-  { name: 'Cuban', slug: 'cuban', count: 10 },
-  { name: 'Puerto Rican', slug: 'puerto-rican', count: 14 },
-]
-
 const categories = [
   { name: 'All', slug: 'all' },
   { name: 'Breakfast', slug: 'breakfast' },
@@ -38,7 +28,10 @@ const diets = [
 
 export default function RecipesPage() {
   const recipes = getAllRecipes()
-  cuisines[0].count = recipes.length
+  const names = Array.from(new Set(recipes.map(recipe => recipe.cuisine))).sort()
+  const cuisines = [{ name: 'All', slug: 'all', count: recipes.length }, ...names.map(name => ({
+    name, slug: name.toLowerCase().replace(/\s+/g, '-'), count: recipes.filter(recipe => recipe.cuisine === name).length,
+  }))]
 
   return (
     <main id="main-content" className="min-h-screen">

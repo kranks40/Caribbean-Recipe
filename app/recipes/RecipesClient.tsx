@@ -1,128 +1,100 @@
 'use client'
 
-import React, { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { getAllRecipes } from '@/lib/recipes'
+import type { Recipe } from '@/lib/recipes'
 
-function RecipeCard({ recipe }: { recipe: ReturnType<typeof getAllRecipes>[0] }) {
-  return (
-    <article className="card group">
-      <Link href={`/recipes/${recipe.slug}`} className="block focus-visible">
-        <div className="relative aspect-square overflow-hidden">
-          <img
-            src={recipe.image}
-            alt={recipe.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 hero-overlay"></div>
-          <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-            <h3 className="font-display text-xl mb-1">{recipe.title}</h3>
-            <p className="text-sm opacity-90 line-clamp-2">{recipe.description}</p>
-          </div>
-        </div>
-        <div className="p-4">
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {recipe.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className={`tag tag-${recipe.cuisine.toLowerCase().includes('trinidadian') ? 'coral' : recipe.cuisine.toLowerCase().includes('jamaican') ? 'teal' : 'amber'}`}>
-                {tag}
-              </span>
-            ))}
-          </div>
-          <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
-            <span className="flex items-center gap-1">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              {recipe.time}
-            </span>
-            <span className="flex items-center gap-1">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              {recipe.servings} servings
-            </span>
-          </div>
-        </div>
-      </Link>
-    </article>
-  )
-}
+type Filter = { name: string; slug: string; count?: number }
+const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '-')
 
 export default function RecipesClient({ recipes, cuisines, categories, diets }: {
-    recipes: ReturnType<typeof getAllRecipes>,
-    cuisines: any[],
-    categories: any[],
-    diets: any[]
+  recipes: Recipe[]; cuisines: Filter[]; categories: Filter[]; diets: Filter[]
 }) {
+  const [cuisine, setCuisine] = useState('all')
+  const [category, setCategory] = useState('all')
+  const [diet, setDiet] = useState('all')
+  const [tag, setTag] = useState('all')
+  const [savedOnly, setSavedOnly] = useState(false)
+  const [saved, setSaved] = useState<string[]>([])
+  useEffect(() => {
+    const sync = () => {
+      const params = new URLSearchParams(window.location.search)
+      setCuisine(params.get('cuisine') || 'all')
+      setCategory(params.get('category') || 'all')
+      setTag(params.get('tag') || 'all')
+      setSavedOnly(params.get('saved') === '1')
+      try {
+        const value: unknown = JSON.parse(localStorage.getItem('caribbean-spice-saved-recipes') || '[]')
+        setSaved(Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [])
+      } catch { setSaved([]) }
+    }
+    sync()
+    window.addEventListener('popstate', sync)
+    window.addEventListener('storage', sync)
+    return () => { window.removeEventListener('popstate', sync); window.removeEventListener('storage', sync) }
+  }, [])
+  const matches = recipes.filter(r => {
+    const tags = r.tags.map(normalize)
+    return (cuisine === 'all' || normalize(r.cuisine) === cuisine)
+      && (category === 'all' || tags.includes(category) || (category === 'drinks' && tags.includes('drink')) || (category === 'sauces' && tags.includes('condiment')))
+      && (diet === 'all' || tags.includes(diet))
+      && (tag === 'all' || tags.includes(tag))
+      && (!savedOnly || saved.includes(r.slug))
+  })
+  function clear() { setCuisine('all'); setCategory('all'); setDiet('all'); setTag('all'); setSavedOnly(false); window.history.replaceState(null, '', '/recipes') }
+  function choose(kind: 'cuisine' | 'category' | 'diet', value: string) {
+    if (kind === 'cuisine') setCuisine(value)
+    if (kind === 'category') setCategory(value)
+    if (kind === 'diet') setDiet(value)
+    setTag('all')
+    const params = new URLSearchParams()
+    const nextCuisine = kind === 'cuisine' ? value : cuisine
+    const nextCategory = kind === 'category' ? value : category
+    if (nextCuisine !== 'all') params.set('cuisine', nextCuisine)
+    if (nextCategory !== 'all') params.set('category', nextCategory)
+    if (savedOnly) params.set('saved', '1')
+    window.history.replaceState(null, '', '/recipes' + (params.size ? '?' + params.toString() : ''))
+  }
   return (
     <>
-      {/* Filters */}
-      <section className="py-8 bg-white border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50 no-print" aria-label="Recipe filters">
-        <div className="container">
-          <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
-            <div className="flex-1 flex flex-wrap gap-2" role="group" aria-label="Filter by cuisine">
-              {cuisines.map((cuisine) => (
-                <button
-                  key={cuisine.slug}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                    cuisine.slug === 'all'
-                      ? 'bg-teal-600 text-white'
-                      : 'bg-sand text-charcoal hover:bg-teal-100 dark:hover:bg-teal-900'
-                  }`}
-                  aria-pressed={cuisine.slug === 'all'}
-                >
-                  {cuisine.name} <span className="ml-1 opacity-60">({cuisine.count})</span>
-                </button>
-              ))}
+      <section className="py-6 bg-white border-b border-gray-200 no-print" aria-label="Recipe filters">
+        <div className="container recipe-filters">
+          {([['Cuisine', cuisines, cuisine, 'cuisine'], ['Meal', categories, category, 'category'], ['Diet', diets, diet, 'diet']] as const).map(([label, options, value, kind]) => (
+            <div key={label} className="filter-row" role="group" aria-label={'Filter by ' + label}>
+              <strong>{label}</strong>
+              {options.map(option => <button key={option.slug} type="button" aria-pressed={value === option.slug} onClick={() => choose(kind, option.slug)}>{option.name}{option.count !== undefined ? ' (' + option.count + ')' : ''}</button>)}
             </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-              {categories.map((cat) => (
-                <button
-                  key={cat.slug}
-                  className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
-                    cat.slug === 'all'
-                      ? 'bg-teal-600 text-white'
-                      : 'bg-sand text-charcoal hover:bg-teal-100 dark:hover:bg-teal-900'
-                  }`}
-                  aria-pressed={cat.slug === 'all'}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by diet">
-              {diets.map((diet) => (
-                <button
-                  key={diet.slug}
-                  className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
-                    diet.slug === 'all'
-                      ? 'bg-teal-600 text-white'
-                      : 'bg-sand text-charcoal hover:bg-teal-100 dark:hover:bg-teal-900'
-                  }`}
-                  aria-pressed={diet.slug === 'all'}
-                >
-                  {diet.name}
-                </button>
-              ))}
-            </div>
+          ))}
+          <div className="filter-row">
+            <button type="button" aria-pressed={savedOnly} onClick={() => {
+              const params = new URLSearchParams(window.location.search)
+              if (savedOnly) params.delete('saved'); else params.set('saved', '1')
+              setSavedOnly(!savedOnly)
+              window.history.replaceState(null, '', '/recipes' + (params.size ? '?' + params.toString() : ''))
+            }}>Saved recipes</button>
           </div>
+          {tag !== 'all' && <button className="filter-clear" onClick={clear}>Clear tag: {tag} &times;</button>}
         </div>
       </section>
-
-      {/* Recipe Grid */}
-      <section className="py-12" aria-labelledby="recipes-grid-title">
+      <section className="py-12">
         <div className="container">
-          <div className="recipe-grid" role="list">
-            {recipes.map((recipe) => (
-              <RecipeCard key={recipe.slug} recipe={recipe} />
+          <p className="mb-5">{matches.length} {matches.length === 1 ? 'recipe' : 'recipes'}</p>
+          <div className="library-grid">
+            {matches.map(recipe => (
+              <article key={recipe.slug} className="library-card">
+                <Link href={'/recipes/' + recipe.slug}>
+                  {recipe.image && <img src={recipe.image} alt={recipe.title} loading="lazy" />}
+                  <div className="library-copy">
+                    <span className="showcase-label">{recipe.cuisine}</span>
+                    <h2>{recipe.title}</h2>
+                    <p>{recipe.description}</p>
+                    <small>{recipe.time} · {recipe.servings} servings</small>
+                  </div>
+                </Link>
+              </article>
             ))}
           </div>
-
-          {recipes.length === 0 && (
-            <div className="text-center py-20">
-              <p className="text-gray-600 dark:text-gray-400 text-lg">No recipes match your filters.</p>
-              <button className="btn btn-primary mt-4" onClick={() => window.location.reload()}>
-                Clear Filters
-              </button>
-            </div>
-          )}
+          {!matches.length && <div className="py-12"><p>{savedOnly ? 'No saved recipes match these filters.' : 'No recipes match your filters.'}</p><button className="filter-clear" onClick={clear}>Clear filters</button></div>}
         </div>
       </section>
     </>

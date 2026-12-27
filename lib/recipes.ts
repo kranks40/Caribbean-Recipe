@@ -1,3 +1,5 @@
+import { additionalRecipes } from './recipe-collection'
+
 export interface Recipe {
   slug: string
   title: string
@@ -16,6 +18,7 @@ export interface Recipe {
   author: string
   publishedDate: string
   updatedDate?: string
+  sourceUrl?: string
 }
 
 export interface IngredientGroup {
@@ -54,8 +57,8 @@ export const recipes: Recipe[] = [
     slug: 'jerk-chicken',
     title: 'Jerk Chicken',
     description: 'The iconic Jamaican dish — smoky, spicy, and deeply flavorful. Marinated overnight in allspice, scotch bonnet, and thyme, then grilled over pimento wood.',
-    image: '/images/recipes/jerk-chicken-feature.webp',
-    heroImage: '/images/recipes/jerk-chicken-feature.webp',
+    image: '/images/recipes/generated/jerk-chicken.webp',
+    heroImage: '/images/recipes/generated/jerk-chicken.webp',
     time: '2 hrs 30 min',
     servings: '6',
     difficulty: 'Medium',
@@ -149,8 +152,8 @@ export const recipes: Recipe[] = [
     slug: 'callaloo',
     title: 'Callaloo',
     description: 'Velvety Caribbean spinach stew with okra, coconut milk, and crab. A Trinidadian staple that\'s both comforting and deeply nutritious.',
-    image: '/images/recipes/callaloo.svg',
-    heroImage: '/images/recipes/callaloo-hero.svg',
+    image: '/images/recipes/generated/callaloo.webp',
+    heroImage: '/images/recipes/generated/callaloo.webp',
     time: '45 min',
     servings: '4',
     difficulty: 'Easy',
@@ -223,8 +226,8 @@ export const recipes: Recipe[] = [
     slug: 'rum-cake',
     title: 'Black Rum Cake',
     description: 'Dense, boozy, and studded with dried fruits soaked for months in dark rum. The centerpiece of every Caribbean Christmas.',
-    image: '/images/recipes/rum-cake.svg',
-    heroImage: '/images/recipes/rum-cake-hero.svg',
+    image: '/images/recipes/generated/rum-cake.webp',
+    heroImage: '/images/recipes/generated/rum-cake.webp',
     time: '2 hrs',
     servings: '12',
     difficulty: 'Medium',
@@ -381,6 +384,7 @@ export const recipes: Recipe[] = [
     author: 'Caribbean Spice & Spirit',
     publishedDate: '2024-12-01',
   },
+  ...additionalRecipes,
 ]
 
 export function getRecipe(slug: string): Recipe | undefined {

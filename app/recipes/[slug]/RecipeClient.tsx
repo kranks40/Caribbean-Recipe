@@ -24,8 +24,10 @@ function IngredientList({ recipe, servings }: { recipe: Recipe; servings: number
           </h3>
           <ul className="ingredient-list space-y-2" role="list">
             {group.items.map((item, itemIndex) => {
-              const scaledAmount = item.amount
-                ? (parseFloat(item.amount) * factor).toFixed(item.amount.includes('.') ? 1 : 0)
+              const parts = item.amount.split('/').map(Number)
+              const amount = parts.length === 2 ? parts[0] / parts[1] : parts[0]
+              const scaledAmount = item.amount && Number.isFinite(amount)
+                ? (factor === 1 ? item.amount : String(Number((amount * factor).toFixed(2))))
                 : ''
               const displayAmount = scaledAmount && scaledAmount !== 'NaN' ? scaledAmount : item.amount
               const id = `ing-${groupIndex}-${itemIndex}`
@@ -237,12 +239,12 @@ export default function RecipeClient({ recipe, relatedRecipes }: RecipeClientPro
                 {relatedRecipes.map((related) => (
                   <li key={related.slug}>
                     <Link href={`/recipes/${related.slug}`} className="flex gap-3 group">
-                      <img
+                      {related.image && <img
                         src={related.image}
                         alt=""
                         className="w-16 h-16 object-cover rounded-lg"
                         loading="lazy"
-                      />
+                      />}
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-charcoal group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors truncate">{related.title}</p>
                         <p className="text-sm text-gray-600 dark:text-gray-400">{related.time}</p>

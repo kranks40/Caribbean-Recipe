@@ -1,73 +1,12 @@
 import Link from 'next/link'
+import RecipeCarousel from '@/components/RecipeCarousel'
+import { getAllRecipes } from '@/lib/recipes'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Caribbean Spice & Spirit | Authentic Caribbean Recipes & Stories',
   description: 'Discover authentic Caribbean recipes, cooking techniques, and food stories. From jerk chicken to callaloo, rum cake to roti — real flavors from the islands.',
 }
-
-const featuredRecipes = [
-  {
-    slug: 'jerk-chicken',
-    title: 'Jerk Chicken',
-    description: 'The iconic Jamaican dish — smoky, spicy, and deeply flavorful. Marinated overnight in allspice, scotch bonnet, and thyme, then grilled over pimento wood.',
-    image: '/images/recipes/jerk-chicken-feature.webp',
-    time: '2 hrs 30 min',
-    servings: '6',
-    tags: ['Jamaican', 'Grill', 'Spicy', 'Dinner'],
-    cuisine: 'Jamaican',
-  },
-  {
-    slug: 'callaloo',
-    title: 'Callaloo',
-    description: 'Velvety Caribbean spinach stew with okra, coconut milk, and crab. A Trinidadian staple that\'s both comforting and deeply nutritious.',
-    image: '/images/recipes/callaloo.svg',
-    time: '45 min',
-    servings: '4',
-    tags: ['Trinidadian', 'Vegetarian Option', 'Stew', 'Lunch'],
-    cuisine: 'Trinidadian',
-  },
-  {
-    slug: 'rum-cake',
-    title: 'Black Rum Cake',
-    description: 'Dense, boozy, and studded with dried fruits soaked for months in dark rum. The centerpiece of every Caribbean Christmas.',
-    image: '/images/recipes/rum-cake.svg',
-    time: '2 hrs',
-    servings: '12',
-    tags: ['Holiday', 'Dessert', 'Rum', 'Make Ahead'],
-    cuisine: 'Pan-Caribbean',
-  },
-  {
-    slug: 'roti',
-    title: 'Trinidadian Roti',
-    description: 'Flaky, buttery flatbread wrapped around curried chickpeas, potatoes, and pumpkin. Street food elevated to an art form.',
-    image: '/images/recipes/roti.svg',
-    time: '1 hr 30 min',
-    servings: '8',
-    tags: ['Trinidadian', 'Street Food', 'Curry', 'Vegetarian'],
-    cuisine: 'Trinidadian',
-  },
-  {
-    slug: 'rice-and-peas',
-    title: 'Rice and Peas',
-    description: 'Coconut-kissed rice with kidney beans, scallion, thyme, and scotch bonnet. The Sunday lunch essential across the islands.',
-    image: '/images/recipes/rice-peas.svg',
-    time: '40 min',
-    servings: '6',
-    tags: ['Jamaican', 'Side Dish', 'Coconut', 'Gluten-Free'],
-    cuisine: 'Jamaican',
-  },
-  {
-    slug: 'doubles',
-    title: 'Doubles',
-    description: 'Two fluffy bara (fried flatbreads) sandwiching curried channa, topped with tamarind, kuchela, and pepper sauce. Trinidad\'s favorite breakfast.',
-    image: '/images/recipes/doubles.svg',
-    time: '1 hr',
-    servings: '12',
-    tags: ['Trinidadian', 'Breakfast', 'Street Food', 'Vegan'],
-    cuisine: 'Trinidadian',
-  },
-]
 
 const categories = [
   { name: 'Jamaican', count: 24, color: 'teal' },
@@ -77,47 +16,6 @@ const categories = [
   { name: 'Cuban', count: 10, color: 'teal' },
   { name: 'Puerto Rican', count: 14, color: 'coral' },
 ]
-
-function RecipeCard({ recipe }: { recipe: typeof featuredRecipes[0] }) {
-  return (
-    <article className="card group">
-      <Link href={`/recipes/${recipe.slug}`} className="block focus-visible">
-        <div className="relative aspect-square overflow-hidden">
-          <img
-            src={recipe.image}
-            alt={recipe.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 hero-overlay"></div>
-          <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-            <h3 className="font-display text-xl mb-1">{recipe.title}</h3>
-            <p className="text-sm opacity-90 line-clamp-2">{recipe.description}</p>
-          </div>
-        </div>
-        <div className="p-4">
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {recipe.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className={`tag tag-${recipe.cuisine.toLowerCase().includes('trinidadian') ? 'coral' : recipe.cuisine.toLowerCase().includes('jamaican') ? 'teal' : 'amber'}`}>
-                {tag}
-              </span>
-            ))}
-          </div>
-          <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
-            <span className="flex items-center gap-1">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              {recipe.time}
-            </span>
-            <span className="flex items-center gap-1">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              {recipe.servings} servings
-            </span>
-          </div>
-        </div>
-      </Link>
-    </article>
-  )
-}
 
 export default function HomePage() {
   return (
@@ -145,22 +43,12 @@ export default function HomePage() {
       </section>
 
       {/* Featured Recipes */}
-      <section className="py-20" aria-labelledby="featured-title">
-        <div className="container">
-          <div className="flex items-center justify-between mb-12">
-            <h2 id="featured-title" className="font-display text-3xl md:text-4xl">Featured Recipes</h2>
-            <Link href="/recipes" className="btn btn-ghost">
-              View All
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </Link>
-          </div>
-          <div className="recipe-grid" role="list">
-            {featuredRecipes.map((recipe) => (
-              <RecipeCard key={recipe.slug} recipe={recipe} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <RecipeCarousel recipes={['jerk-chicken', 'ackee-saltfish', 'doubles', 'soup-joumou', 'mofongo', 'macaroni-pie', 'rice-and-peas', 'brown-stew-oxtail', 'curry-goat', 'callaloo', 'roti', 'rum-cake'].flatMap(slug => {
+        const recipe = getAllRecipes().find(item => item.slug === slug)
+        if (!recipe) return []
+        const { title, description, image, time, servings, cuisine } = recipe
+        return [{ slug, title, description, image, time, servings, cuisine }]
+      })} />
 
       {/* Categories */}
       <section className="py-20 bg-white" aria-labelledby="categories-title">
@@ -182,7 +70,7 @@ export default function HomePage() {
                   {cat.name === 'Puerto Rican' && '🇵🇷'}
                 </div>
                 <h3 className="font-display text-xl font-medium">{cat.name}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{cat.count} recipes</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{getAllRecipes().filter(recipe => recipe.cuisine === cat.name).length} recipes</p>
               </Link>
             ))}
           </div>
