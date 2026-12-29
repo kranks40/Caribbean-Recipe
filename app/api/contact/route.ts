@@ -2,49 +2,32 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
   try {
-    const formData = await request.formData()
-    const name = formData.get('name') as string
-    const email = formData.get('email') as string
-    const subject = formData.get('subject') as string
-    const message = formData.get('message') as string
-
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: 'Name, email, and message are required' },
-        { status: 400 }
-      )
+    const data = await request.formData()
+    const field = (name: string) => typeof data.get(name) === 'string' ? String(data.get(name)).trim() : ''
+    const name = field('name')
+    const email = field('email')
+    const subject = field('subject')
+    const message = field('message')
+    if (field('website')) return NextResponse.json({ error: 'Invalid submission' }, { status: 400 })
+    if (!name || name.length > 100 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !subject || subject.length > 100 || !message || message.length > 5000) {
+      return NextResponse.json({ error: 'Please check the required fields.' }, { status: 400 })
     }
-
-    if (!email.includes('@')) {
-      return NextResponse.json(
-        { error: 'Valid email required' },
-        { status: 400 }
-      )
-    }
-
-    // In production, integrate with your email service (SendGrid, Resend, etc.)
-    // For now, we'll log and return success
-    console.log('Contact form submission:', { name, email, subject, message })
-
-    // Example with Resend:
-    // import { Resend } from 'resend'
-    // const resend = new Resend(process.env.RESEND_API_KEY)
-    // await resend.emails.send({
-    //   from: 'Contact Form <contact@caribbeanspiceandspirit.com>',
-    //   to: 'hello@caribbeanspiceandspirit.com',
-    //   subject: `Contact: ${subject || 'General'} - ${name}`,
-    //   text: `From: ${name} <${email}>\n\n${message}`,
-    // })
-
-    return NextResponse.json(
-      { message: 'Message sent successfully!' },
-      { status: 200 }
-    )
-  } catch (error) {
-    console.error('Contact form error:', error)
-    return NextResponse.json(
-      { error: 'Something went wrong. Please try again or email us directly.' },
-      { status: 500 }
-    )
+    const key = process.env.RESEND_API_KEY
+    const from = process.env.CONTACT_FROM_EMAIL
+    if (!key || !from) return NextResponse.json({ error: 'Email delivery is unavailable.' }, { status: 503 })
+    const result = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from, to: ['makmon1473@gmail.com'], reply_to: email,
+        subject: 'Caribbean Spice & Spirit: ' + subject.replace(/[\r\n]/g, ' '),
+        text: 'From: ' + name + ' <' + email + '>\n\n' + message,
+      }),
+    })
+    if (!result.ok) return NextResponse.json({ error: 'Email delivery is unavailable.' }, { status: 503 })
+    return NextResponse.json({ message: 'Message sent.' })
+  } catch {
+    return NextResponse.json({ error: 'Email delivery is unavailable.' }, { status: 503 })
   }
 }
