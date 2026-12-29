@@ -11,7 +11,7 @@ const team = [
     name: 'Maria Gonzalez',
     role: 'Founder & Recipe Developer',
     bio: 'Born in Kingston, raised in Miami. Maria learned to cook at her grandmother\'s knee in St. Andrew parish. She\'s tested every recipe on this site at least three times.',
-    image: '/images/team/maria-portrait-v2.webp',
+    image: '/images/team/maria-portrait-v3.webp',
   },
   {
     name: 'Kwame Baptiste',
@@ -23,7 +23,7 @@ const team = [
     name: 'Dr. Amara Étienne',
     role: 'Nutrition Consultant',
     bio: 'Haitian-American dietitian specializing in traditional foodways. Amara ensures our recipes honor heritage while supporting modern health goals.',
-    image: '/images/team/amara-portrait-v2.webp',
+    image: '/images/team/amara-portrait-v3.webp',
   },
 ]
 
