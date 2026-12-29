@@ -506,3 +506,36 @@
 .recipe-video-credit a, .recipe-video-link { text-decoration: underline; text-underline-offset: 3px; }
 .recipe-video-link { display: inline-block; margin: .5rem 0; font-weight: 700; }
 .recipe-video-note { margin: .5rem 0 0; }
+
+/* About page */
+.about-page { text-align: center; background: #f8f3e7; color: #173b32; }
+.about-hero { position: relative; display: grid; place-items: center; min-height: clamp(340px, 42vw, 580px); overflow: hidden; background: #173b32; padding: 3rem 1.25rem; }
+.about-hero-photo, .about-hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.about-hero-photo { object-fit: cover; object-position: center 54%; }
+.about-hero-shade { background: linear-gradient(0deg, rgba(15,39,31,.78), rgba(15,39,31,.58)); }
+.about-hero-copy { position: relative; max-width: 54rem; margin: auto; }
+.about-hero-copy h1 { color: #fffdf7; font: 700 clamp(2.5rem, 5.5vw, 5.5rem)/1.08 'Oswald', Impact, sans-serif; margin: 0 0 1rem; }
+.about-hero-copy p { color: #fffdf7; font-size: clamp(1.05rem, 1.8vw, 1.45rem); line-height: 1.5; max-width: 40rem; margin: 0 auto; }
+.about-page section { padding: clamp(3rem, 6vw, 5.5rem) 1rem; }
+.about-page section h2 { color: #173b32; }
+.about-page section p { margin-left: auto; margin-right: auto; }
+.about-page .about-values { background: #fffdf7; }
+.about-page .about-value { padding: 1.2rem; }
+.about-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; max-width: 62rem; margin: 0 auto; }
+.about-team-card { overflow: hidden; border-radius: 1rem; border: 1px solid #d6dfce; background: #fffdf7; box-shadow: 0 5px 16px rgba(31,54,36,.08); }
+.about-team-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; background: #dce6d8; }
+.about-team-copy { padding: 1.4rem 1.25rem 1.65rem; }
+.about-team-copy h3 { color: #173b32; }
+.about-page .about-story { background: #173b32; }
+.about-page .about-story h2, .about-page .about-story p { color: #fffdf7; }
+.about-footer { background: #102b23; color: #fffdf7; padding: 2.5rem 1.25rem; text-align: center; }
+.about-footer p { color: #e4ebdf; margin: 0 auto 1rem; }
+.about-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 1.5rem; }
+.about-footer a { color: #f0c94d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.about-footer a:focus-visible { outline: 3px solid #f0c94d; outline-offset: 4px; }
+@media (max-width: 700px) {
+ .about-team-grid { grid-template-columns: 1fr; max-width: 25rem; }
+ .about-hero { min-height: 320px; }
+}
+
+.about-portrait-note { color: #526359; font-size: .8rem; margin: 1rem auto 0; }

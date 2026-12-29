@@ -11,19 +11,19 @@ const team = [
     name: 'Maria Gonzalez',
     role: 'Founder & Recipe Developer',
     bio: 'Born in Kingston, raised in Miami. Maria learned to cook at her grandmother\'s knee in St. Andrew parish. She\'s tested every recipe on this site at least three times.',
-    image: '/images/team/maria.svg',
+    image: '/images/team/maria-portrait-v2.webp',
   },
   {
     name: 'Kwame Baptiste',
     role: 'Culinary Historian',
     bio: 'Trinidadian food writer and researcher. Kwame documents the oral histories behind Caribbean dishes — the migrations, adaptations, and innovations that shaped each recipe.',
-    image: '/images/team/kwame.svg',
+    image: '/images/team/kwame-portrait-v2.webp',
   },
   {
     name: 'Dr. Amara Étienne',
     role: 'Nutrition Consultant',
     bio: 'Haitian-American dietitian specializing in traditional foodways. Amara ensures our recipes honor heritage while supporting modern health goals.',
-    image: '/images/team/amara.svg',
+    image: '/images/team/amara-portrait-v2.webp',
   },
 ]
 
@@ -52,19 +52,15 @@ const values = [
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className="min-h-screen">
+    <>
+    <main id="main-content" className="min-h-screen about-page">
       {/* Hero */}
-      <header className="relative py-20 md:py-32 bg-gray-900" aria-labelledby="about-hero-title">
-        <div className="absolute inset-0">
-          <img src="/images/about-hero.svg" alt="" className="w-full h-full object-cover opacity-30" />
-        </div>
-        <div className="relative container">
-          <h1 id="about-hero-title" className="font-display text-4xl md:text-5xl lg:text-6xl font-medium text-white mb-4">
-            About Caribbean Spice & Spirit
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-2xl">
-            Preserving and sharing authentic Caribbean recipes and food culture. Every recipe tested in our kitchen, cooked with love.
-          </p>
+      <header className="about-hero" aria-labelledby="about-hero-title">
+        <img className="about-hero-photo" src="/images/about-hero-v2.webp" alt="" fetchPriority="high" />
+        <div className="about-hero-shade" aria-hidden="true" />
+        <div className="about-hero-copy">
+          <h1 id="about-hero-title">About Caribbean Spice &amp; Spirit</h1>
+          <p>Preserving and sharing authentic Caribbean recipes and food culture. Every recipe tested in our kitchen, cooked with love.</p>
         </div>
       </header>
 
@@ -84,12 +80,12 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-20 bg-white" aria-labelledby="values-title">
+      <section className="py-20 bg-white about-values" aria-labelledby="values-title">
         <div className="container">
           <h2 id="values-title" className="font-display text-3xl md:text-4xl text-center mb-12">What We Believe</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
-              <div key={index} className="text-center p-6">
+              <div key={index} className="text-center p-6 about-value">
                 <div className="text-5xl mb-4">{value.icon}</div>
                 <h3 className="font-display text-xl mb-3">{value.title}</h3>
                 <p className="text-gray-600 dark:text-gray-400">{value.description}</p>
@@ -103,23 +99,24 @@ export default function AboutPage() {
       <section className="py-20" aria-labelledby="team-title">
         <div className="container">
           <h2 id="team-title" className="font-display text-3xl md:text-4xl text-center mb-12">The People Behind the Pots</h2>
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="about-team-grid">
             {team.map((member) => (
-              <article key={member.name} className="card p-6 text-center">
-                <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-teal-100 dark:bg-teal-900 flex items-center justify-center overflow-hidden">
-                  <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+              <article key={member.name} className="about-team-card">
+                <img src={member.image} alt={"Illustrative portrait for " + member.name} loading="lazy" />
+                <div className="about-team-copy">
+                  <h3 className="font-display text-xl mb-1">{member.name}</h3>
+                  <p className="text-teal-600 font-medium mb-4">{member.role}</p>
+                  <p className="text-gray-600 text-sm">{member.bio}</p>
                 </div>
-                <h3 className="font-display text-xl mb-1">{member.name}</h3>
-                <p className="text-teal-600 dark:text-teal-400 font-medium mb-4">{member.role}</p>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">{member.bio}</p>
               </article>
             ))}
           </div>
+          <p className="about-portrait-note">Portraits are AI-generated illustrations.</p>
         </div>
       </section>
 
       {/* Story */}
-      <section className="py-20 bg-gray-900 text-white" aria-labelledby="story-title">
+      <section className="py-20 bg-gray-900 text-white about-story" aria-labelledby="story-title">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
             <h2 id="story-title" className="font-display text-3xl md:text-4xl mb-6">How It Started</h2>
@@ -139,5 +136,14 @@ export default function AboutPage() {
         </div>
       </section>
     </main>
+    <footer className="about-footer">
+      <p>Caribbean Spice &amp; Spirit</p>
+      <nav aria-label="About page footer">
+        <Link href="/">Home</Link>
+        <Link href="/blog">Blog</Link>
+        <Link href="/contact">Contact</Link>
+      </nav>
+    </footer>
+    </>
   )
 }
